@@ -94,10 +94,33 @@ balloon.style.color = color;
 /* If using actual balloon shapes */
 balloon.style.backgroundColor = color;
 
-    balloon.style.left =
-        Math.random() *
-        (window.innerWidth - 100)
-        + "px";
+    let x;
+let validPosition = false;
+
+while (!validPosition) {
+
+    x = Math.random() *
+        (window.innerWidth - 100);
+
+    validPosition = true;
+
+    const balloons =
+        document.querySelectorAll(".balloon");
+
+    balloons.forEach(existing => {
+
+        const existingX =
+            parseFloat(existing.style.left);
+
+        if (
+            Math.abs(existingX - x) < 180
+        ) {
+            validPosition = false;
+        }
+    });
+}
+
+balloon.style.left = x + "px";
 
     let y =
         window.innerHeight;
