@@ -94,10 +94,10 @@ balloon.style.color = color;
 /* If using actual balloon shapes */
 balloon.style.backgroundColor = color;
 
-    let x;
-let validPosition = false;
-
-while (!validPosition) {
+    balloon.style.left =
+    Math.random() *
+    (window.innerWidth - 100)
+    + "px";
 
     x = Math.random() *
         (window.innerWidth - 100);
