@@ -80,14 +80,19 @@ function createBalloon(){
     balloon.className = "balloon";
 
     const color =
-        colors[Math.floor(
-            Math.random() * colors.length
-        )];
+    colors[Math.floor(
+        Math.random() * colors.length
+    )];
 
-    balloon.dataset.color = color;
+balloon.dataset.color = color;
 
-    balloon.innerHTML =
-        selectedShape;
+balloon.innerHTML = selectedShape;
+
+/* Give every balloon its own visible color */
+balloon.style.color = color;
+
+/* If using actual balloon shapes */
+balloon.style.backgroundColor = color;
 
     balloon.style.left =
         Math.random() *
