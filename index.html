@@ -1,18 +1,70 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Balloon Pop Game</title>
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Balloon Pop Challenge</title>
+
+<link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
+<div id="menu">
+
+    <h1>🎈 Balloon Pop Challenge</h1>
+
+    <button onclick="startGame()">
+        START GAME
+    </button>
+
+    <button onclick="openCustomize()">
+        CUSTOMIZE
+    </button>
+
+</div>
+
+<div id="customizeMenu">
+
+    <h1>Choose Your Shape</h1>
+
+    <button onclick="selectShape('🎈')">Balloon</button>
+    <button onclick="selectShape('🐶')">Dog</button>
+    <button onclick="selectShape('🐱')">Cat</button>
+    <button onclick="selectShape('🏠')">House</button>
+    <button onclick="selectShape('🚗')">Car</button>
+    <button onclick="selectShape('⭐')">Star</button>
+    <button onclick="selectShape('🦖')">Dinosaur</button>
+
+    <br><br>
+
+    <button onclick="goBack()">
+        Back
+    </button>
+
+</div>
+
 <div id="gameInfo">
-    Score: <span id="score">0</span> |
-    Level: <span id="level">1</span>
+
+    Score:
+    <span id="score">0</span>
+
+    |
+
+    Level:
+    <span id="level">1</span>
+
+    <div id="targetColor">
+
+        Don't Pop:
+
+        <span id="colorBox"></span>
+
+    </div>
+
 </div>
 
 <script src="script.js"></script>
+
 </body>
 </html>
