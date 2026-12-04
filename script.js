@@ -2,62 +2,232 @@ let score = 0;
 let level = 1;
 let speed = 2;
 
-function randomColor() {
-    const colors = [
-        "#ff4d4d",
-        "#4d79ff",
-        "#66ff66",
-        "#ffff66",
-        "#ff944d",
-        "#cc66ff"
-    ];
+let selectedShape = "🎈";
 
-    return colors[Math.floor(Math.random() * colors.length)];
+let forbiddenColor = "";
+
+const colors = [
+    "red",
+    "blue",
+    "green",
+    "yellow",
+    "purple",
+    "orange"
+];
+
+function openCustomize(){
+
+    document.getElementById(
+        "menu"
+    ).style.display = "none";
+
+    document.getElementById(
+        "customizeMenu"
+    ).style.display = "flex";
 }
 
-function createBalloon() {
-    const balloon = document.createElement("div");
+function goBack(){
+
+    document.getElementById(
+        "customizeMenu"
+    ).style.display = "none";
+
+    document.getElementById(
+        "menu"
+    ).style.display = "flex";
+}
+
+function selectShape(shape){
+
+    selectedShape = shape;
+
+    alert(shape + " selected!");
+}
+
+function startGame(){
+
+    document.getElementById(
+        "menu"
+    ).style.display = "none";
+
+    document.getElementById(
+        "gameInfo"
+    ).style.display = "block";
+
+    chooseForbiddenColor();
+
+    startSpawner();
+}
+
+function chooseForbiddenColor(){
+
+    forbiddenColor =
+        colors[Math.floor(
+            Math.random() * colors.length
+        )];
+
+    document.getElementById(
+        "colorBox"
+    ).style.background =
+        forbiddenColor;
+}
+
+function createBalloon(){
+
+    const balloon =
+        document.createElement("div");
+
     balloon.className = "balloon";
 
-    balloon.style.background = randomColor();
+    const color =
+        colors[Math.floor(
+            Math.random() * colors.length
+        )];
+
+    balloon.dataset.color = color;
+
+    balloon.innerHTML =
+        selectedShape;
+
     balloon.style.left =
-        Math.random() * (window.innerWidth - 80) + "px";
+        Math.random() *
+        (window.innerWidth - 100)
+        + "px";
 
-    let y = window.innerHeight;
-    balloon.style.top = y + "px";
+    let y =
+        window.innerHeight;
 
-    document.body.appendChild(balloon);
+    balloon.style.top =
+        y + "px";
+
+    document.body.appendChild(
+        balloon
+    );
 
     balloon.onclick = () => {
-        score++;
 
-        document.getElementById("score").textContent = score;
+        const balloons =
+            document.querySelectorAll(
+                ".balloon"
+            );
 
-        balloon.classList.add("pop");
+        let gameOver = false;
 
-        setTimeout(() => balloon.remove(), 200);
+        balloons.forEach(other => {
 
-        if (score % 10 === 0) {
+            const rect1 =
+                balloon.getBoundingClientRect();
+
+            const rect2 =
+                other.getBoundingClientRect();
+
+            const distance =
+                Math.sqrt(
+                    Math.pow(
+                        rect1.left - rect2.left,
+                        2
+                    )
+                    +
+                    Math.pow(
+                        rect1.top - rect2.top,
+                        2
+                    )
+                );
+
+            if(distance < 120){
+
+                const balloonColor =
+                    other.dataset.color;
+
+                if(
+                    balloonColor ===
+                    forbiddenColor
+                ){
+                    gameOver = true;
+                    return;
+                }
+
+                if(other.parentNode){
+
+                    score++;
+
+                    other.classList.add(
+                        "pop"
+                    );
+
+                    setTimeout(() => {
+                        other.remove();
+                    }, 200);
+                }
+            }
+        });
+
+        if(gameOver){
+
+            alert(
+                "GAME OVER! You popped the forbidden color!"
+            );
+
+            location.reload();
+
+            return;
+        }
+
+        document.getElementById(
+            "score"
+        ).textContent = score;
+
+        if(
+            score >= level * 15
+        ){
+
             level++;
+
             speed += 0.5;
 
-            document.getElementById("level").textContent = level;
+            document.getElementById(
+                "level"
+            ).textContent = level;
+
+            chooseForbiddenColor();
         }
     };
 
-    const move = setInterval(() => {
-        y -= speed;
-        balloon.style.top = y + "px";
+    const move =
+        setInterval(() => {
 
-        if (y < -100) {
-            clearInterval(move);
-            balloon.remove();
-        }
-    }, 20);
+            y -= speed;
+
+            balloon.style.top =
+                y + "px";
+
+            if(y < -100){
+
+                clearInterval(move);
+
+                balloon.remove();
+            }
+
+        }, 20);
 }
 
-setInterval(() => {
-    for (let i = 0; i < Math.min(level, 5); i++) {
-        createBalloon();
-    }
-}, 1000);
+function startSpawner(){
+
+    setInterval(() => {
+
+        let amount =
+            Math.min(
+                level + 1,
+                10
+            );
+
+        for(
+            let i = 0;
+            i < amount;
+            i++
+        ){
+            createBalloon();
+        }
+
+    }, 1200);
+}
